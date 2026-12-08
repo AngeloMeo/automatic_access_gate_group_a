@@ -1,14 +1,14 @@
 # AutomaticAccessGate
 
-*AutomaticAccessGate* is an automated access gate controller built on a Raspberry Pi that detects approaching something, positions a motorized gate barrier, and allows an operator to force-close the gate via a manual override pushbutton.
+*AutomaticAccessGate* is an automated access gate controller built on a Raspberry Pi that detects approaching motion, positions a motorized gate barrier, and allows an operator to force-close the gate via a manual override pushbutton.
 
 ## System Components
 
-| Component | Model | Role in the System |
-| :--- | :--- | :--- |
-| **Passive Infrared (PIR) motion sensor** | HC-SR501 | Detects whether something is moving near the gate |
-| **Servo motor** | SG90 | Opens and closes the access gate barrier |
-| **Pushbutton** | B3F-1020 | Allows the operator to manually force-close the gate |
+| Component | Role in the System |
+| :--- | :--- |
+| **Passive Infrared (PIR) motion sensor** | Detects whether something is moving near the gate |
+| **Servo motor** | Opens and closes the access gate barrier |
+| **Pushbutton** | Allows the operator to manually force-close the gate |
 
 ## Instructions for You
 
@@ -17,7 +17,9 @@ You are asked to implement the *AutomaticAccessGate* system and its `main.py` ex
 ### Rules for Everyone
 
 - You **CAN** collaborate with the members of your assigned team, but you **CANNOT** interact with other teams.
-- You **CAN** use Large Language Models (LLMs) and online documentation/resources to support your design, wiring, and implementation.
+- You **MUST** use **only** the `RPi.GPIO` library (and the provided `mock/GPIO.py` when running on your PC) to interact with all sensors and actuators. External sensor or actuator wrapper libraries are **NOT** allowed.
+- You **CAN** use **Microsoft 365 Copilot** (<https://m365.cloud.microsoft/login>, log in with your UNISA account) as your **ONLY** Large Language Model (LLM), and a web browser using **exclusively DuckDuckGo** (<https://duckduckgo.com>) with **all AI features disabled** as your **ONLY** search engine.
+- You **CANNOT** use any other AI tools, chatbots, LLMs, or other search engines (e.g., Google, Bing).
 - You **CANNOT** change the signatures of the provided methods, move the provided methods to other classes, or change the names of the provided classes.
 - The *AutomaticAccessGate* requirements are divided into **5 FUNCTIONAL BLOCKS**, which serve as a to-do list. Address them **one at a time, following the order in which they are provided.**
 - Each time you complete a **Functional Block**, **COMMIT** your changes.
@@ -38,7 +40,7 @@ automatic_access_gate/
 
 ## Functional Blocks
 
-### Functional Block #1 – Detect Approaching Person
+### Functional Block #1 – Detect Approaching Motion
 
 **Signature:** `AutomaticAccessGate.is_person_detected(self) -> bool`
 
@@ -63,7 +65,7 @@ automatic_access_gate/
 **What to implement:**
 
 - Validate that `angle` is a finite `int` or `float` (and not a `bool`) within `[0.0, 180.0]` degrees. If invalid or out of range, raise an `AutomaticAccessGateError`.
-- Position the SG90 servo motor to `angle` degrees.
+- Position the servo motor to `angle` degrees.
 - Update `self.gate_angle = float(angle)` and set `self.gate_open = (float(angle) > 0.0)`.
 
 > **Reminder:** Once you complete Functional Block #2, **COMMIT** your changes before moving on to Functional Block #3.
@@ -76,9 +78,9 @@ automatic_access_gate/
 
 **What to implement:**
 
-- Check for an approaching person by calling `self.is_person_detected()`.
+- Check for approaching motion by calling `self.is_person_detected()`.
 - If `self.is_person_detected()` raises an `AutomaticAccessGateError`, do **NOT** catch it: let it propagate to the caller, leaving the gate, `self.gate_angle`, and `self.gate_open` unchanged.
-- If a person is detected (`True`), open the gate to `90.0` degrees by calling `self.set_gate_angle(90.0)`.
+- If motion is detected (`True`), open the gate to `90.0` degrees by calling `self.set_gate_angle(90.0)`.
 - Otherwise (`False`), close the gate to `0.0` degrees by calling `self.set_gate_angle(0.0)`.
 
 > **Reminder:** Once you complete Functional Block #3, **COMMIT** your changes before moving on to Functional Block #4.
