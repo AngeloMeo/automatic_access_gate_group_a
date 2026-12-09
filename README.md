@@ -46,9 +46,11 @@ automatic_access_gate/
 
 **What to implement:**
 
+- Ensure the `AutomaticAccessGate` constructor sets the GPIO numbering to physical BOARD mode and configures the PIR sensor pin as an input.
 - Read the PIR motion sensor to check whether something is approaching the gate.
 - Return `True` if motion is detected, or `False` otherwise.
-- If the sensor returns an invalid reading (not a valid digital low/high signal), raise an `AutomaticAccessGateError`.
+- If the sensor returns an invalid reading (anything other than `GPIO.HIGH` or `GPIO.LOW`), raise an `AutomaticAccessGateError`.
+- Ensure the method `AutomaticAccessGate.cleanup(self) -> None` releases all GPIO resources.
 
 > **Reminder:** Once you complete Functional Block #1, **COMMIT** your changes before moving on to Functional Block #2.
 
@@ -58,15 +60,14 @@ automatic_access_gate/
 
 **Signature:** `AutomaticAccessGate.set_gate_angle(self, angle: float) -> None`
 
-**Parameters:**
-
-- `angle (float)`: target gate barrier angle in degrees, valid within `[0.0, 180.0]` inclusive (`0.0` = closed, `90.0` = open).
-
 **What to implement:**
 
-- Validate that `angle` is a finite `int` or `float` (and not a `bool`) within `[0.0, 180.0]` degrees. If invalid or out of range, raise an `AutomaticAccessGateError`.
+- Ensure the `AutomaticAccessGate` constructor configures the servo pin as a 50 Hz PWM output, starts it at the closed 0.0° position, and initializes the instance fields `AutomaticAccessGate.gate_angle` to `0.0` and `AutomaticAccessGate.gate_open` to `False`.
+- Validate that `angle` is a finite `int` or `float` (and not a `bool`) within `[0.0, 180.0]` degrees. If invalid, raise an `AutomaticAccessGateError`.
 - Position the servo motor to `angle` degrees.
-- Update `self.gate_angle = float(angle)` and set `self.gate_open = (float(angle) > 0.0)`.
+- Update the instance field `AutomaticAccessGate.gate_angle` to the new angle (as a `float`).
+- Update the instance field `AutomaticAccessGate.gate_open`: `True` if `angle > 0.0` (gate open), `False` if `angle == 0.0` (gate closed).
+- Update the method `AutomaticAccessGate.cleanup(self) -> None` to stop the servo PWM controller before releasing all GPIO resources.
 
 > **Reminder:** Once you complete Functional Block #2, **COMMIT** your changes before moving on to Functional Block #3.
 
@@ -78,10 +79,10 @@ automatic_access_gate/
 
 **What to implement:**
 
-- Check for approaching motion by calling `self.is_person_detected()`.
-- If `self.is_person_detected()` raises an `AutomaticAccessGateError`, do **NOT** catch it: let it propagate to the caller, leaving the gate, `self.gate_angle`, and `self.gate_open` unchanged.
-- If motion is detected (`True`), open the gate to `90.0` degrees by calling `self.set_gate_angle(90.0)`.
-- Otherwise (`False`), close the gate to `0.0` degrees by calling `self.set_gate_angle(0.0)`.
+- Check for approaching motion by using the method `AutomaticAccessGate.is_person_detected` (see Functional Block #1).
+- If the method `AutomaticAccessGate.is_person_detected` raises an `AutomaticAccessGateError`, do **NOT** catch it: let it propagate to the caller, leaving the servo and the instance fields `AutomaticAccessGate.gate_angle` and `AutomaticAccessGate.gate_open` unchanged.
+- If motion is detected (`True`), open the gate to `90.0` degrees by using the method `AutomaticAccessGate.set_gate_angle` (see Functional Block #2).
+- Otherwise (`False`), close the gate to `0.0` degrees by using the method `AutomaticAccessGate.set_gate_angle`.
 
 > **Reminder:** Once you complete Functional Block #3, **COMMIT** your changes before moving on to Functional Block #4.
 
@@ -93,10 +94,10 @@ automatic_access_gate/
 
 **What to implement:**
 
+- Ensure the `AutomaticAccessGate` constructor configures the pushbutton pin as an input with the internal pull-down resistor.
 - Read the state of the manual override pushbutton.
-- If the pushbutton is **pressed**, close the gate to `0.0` degrees by calling `self.set_gate_angle(0.0)`.
-- If the pushbutton is **not pressed**, do nothing and leave the gate, `self.gate_angle`, and `self.gate_open` unchanged.
-- Ensure `cleanup(self) -> None` stops the servo and releases all GPIO resources.
+- If the pushbutton is **pressed** (`GPIO.HIGH`), close the gate to `0.0` degrees by using the method `AutomaticAccessGate.set_gate_angle` (see Functional Block #2).
+- If the pushbutton is **not pressed** (`GPIO.LOW`), do nothing: leave the servo and the instance fields `AutomaticAccessGate.gate_angle` and `AutomaticAccessGate.gate_open` unchanged.
 
 > **Reminder:** Once you complete Functional Block #4, **COMMIT** your changes before moving on to Functional Block #5.
 
