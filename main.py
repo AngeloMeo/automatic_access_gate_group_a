@@ -18,8 +18,13 @@ def main():
                 #########################################
                 ####### IMPLEMENT YOUR CODE HERE ########
 
-                gate = AutomaticAccessGate()
+                gate.update_gate()
+                gate.close_gate_override()
 
+                if gate.gate_open:
+                    print("Gate open at", gate.gate_angle, "degrees")
+                else:
+                    print("Gate closed at", gate.gate_angle, "degrees")
 
 
                 #########################################
