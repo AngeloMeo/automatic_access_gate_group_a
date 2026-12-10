@@ -112,4 +112,4 @@ automatic_access_gate/
 
 - Continuously run the *AutomaticAccessGate* control cycle: update the gate based on motion detection, check the manual close override pushbutton, and print the current gate status.
 
-> **Reminder:** Once you complete Functional Block #5, **COMMIT** and **PUSH** your changes to complete the task.
+> **Reminder:** Once you complete the **Functional Block 5**, **COMMIT** and **PUSH** your changes to complete the task.  Then, fill in the **POST-QUESTIONNAIRE**: <https://forms.gle/UUvJ4hc7JErp5bak9>
