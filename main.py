@@ -16,8 +16,11 @@ def main():
         while True:
             try:
                 #########################################
-                pass # REMOVE THIS LINE
                 ####### IMPLEMENT YOUR CODE HERE ########
+
+                gate = AutomaticAccessGate()
+
+
 
                 #########################################
             except AutomaticAccessGateError as e:
